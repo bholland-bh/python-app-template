@@ -1,0 +1,77 @@
+repos:
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.13.12
+    hooks:
+      - id: uv-lock
+        files: ^(pyproject\.toml|uv\.lock)
+  - repo: local
+    hooks:
+      - id: mise-lock
+        name: Update mise lockfile
+        entry: env MISE_SAFE=1 mise lock
+        language: system
+        files: ^mise\.toml$
+        pass_filenames: false
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args:
+          - --fix
+      - id: ruff-format
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v0.0.113
+    hooks:
+      - id: ty
+        entry: uv run --frozen --group dev --group test ty check
+        language: system
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.15.1
+    hooks:
+      - id: hadolint
+        args:
+          - Dockerfile
+        files: ^(Dockerfile|\.hadolint\.yaml)$
+        pass_filenames: false
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: https://github.com/lyz-code/yamlfix
+    rev: 1.19.1
+    hooks:
+      - id: yamlfix
+  - repo: https://github.com/hukkin/mdformat
+    rev: 1.0.0
+    hooks:
+      - id: mdformat
+        additional_dependencies:
+          - mdformat-footnote
+          - mdformat-frontmatter
+          - mdformat-gfm
+          - mdformat-gfm-alerts
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: \.md$
+      - id: end-of-file-fixer
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 44.264.1
+    hooks:
+      - id: renovate-config-validator
+        args:
+          - --strict
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: 0.40.0
+    hooks:
+      - id: check-compose-spec
+      - id: check-github-workflows
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: uv run --frozen --group test pytest
+        language: system
+        files: ^(src/|tests/|pyproject\.toml|uv\.lock)
+        pass_filenames: false

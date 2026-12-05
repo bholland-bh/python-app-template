@@ -1,0 +1,87 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "minimumReleaseAge": "14 days",
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "astral-sh/uv",
+        "astral-sh/uv-pre-commit",
+        "ghcr.io/astral-sh/uv",
+        "uv"
+      ],
+      "groupName": "uv",
+      "minimumGroupSize": 2
+    },
+    {
+      "matchDepNames": ["ty", "astral-sh/ty-pre-commit"],
+      "groupName": "ty",
+      "minimumGroupSize": 3
+    },
+    {
+      "matchPackageNames": [
+        "ruff",
+        "astral-sh/ruff",
+        "astral-sh/ruff-pre-commit"
+      ],
+      "groupName": "ruff"
+    },
+    {
+      "matchPackageNames": ["jdx/mise"],
+      "groupName": "mise",
+      "minimumGroupSize": 2
+    },
+    {
+      "matchPackageNames": ["hadolint/hadolint"],
+      "groupName": "hadolint"
+    },
+    {
+      "matchPackageNames": ["rhysd/actionlint"],
+      "groupName": "actionlint"
+    },
+    {
+      "matchPackageNames": ["yamlfix", "lyz-code/yamlfix"],
+      "groupName": "yamlfix"
+    },
+    {
+      "matchPackageNames": ["mdformat", "hukkin/mdformat"],
+      "groupName": "mdformat"
+    },
+    {
+      "matchPackageNames": "python",
+      "matchUpdateTypes": ["major", "minor"],
+      "automerge": false,
+      "dependencyDashboardApproval": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^Dockerfile$/"],
+      "matchStrings": ["ARG UV_VERSION=(?<currentValue>\\S+)"],
+      "depNameTemplate": "uv",
+      "packageNameTemplate": "astral-sh/uv",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^pyproject\\.toml$/"],
+      "matchStrings": ["required-version = \"==(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "uv",
+      "packageNameTemplate": "astral-sh/uv",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^mise\\.toml$/"],
+      "matchStrings": ["min_version = \"(?<currentValue>[^\"]+)\""],
+      "depNameTemplate": "jdx/mise",
+      "packageNameTemplate": "jdx/mise",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v?(?<version>.*)$",
+      "versioningTemplate": "semver"
+    }
+  ]
+}

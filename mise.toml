@@ -1,0 +1,38 @@
+min_version = "2026.11.16"
+
+[settings]
+python.uv_venv_auto = "create|source"
+
+[tools]
+python = "3.15.2"
+hadolint = "2.15.1"
+actionlint = "1.7.12"
+uv = "0.13.12"
+ruff = "0.17.6"
+ty = "0.0.113"
+"pipx:yamlfix" = "1.19.1"
+"pipx:mdformat" = "1.0.0"
+prek = "0.5.9"
+
+[env]
+UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
+
+[tasks.sync]
+description = "Install development and test dependencies"
+run = "uv sync --group dev --group test"
+
+[tasks.check]
+description = "Run all repository checks"
+run = "prek run --all-files"
+
+[tasks.test]
+description = "Run tests"
+run = "uv run pytest"
+
+[tasks.audit]
+description = "Audit locked Python dependencies"
+run = "uv audit --frozen --preview-features audit-command"
+
+[tasks.docker-build]
+description = "Build the Docker image with Compose"
+run = "docker compose build"

@@ -1,0 +1,45 @@
+[project]
+requires-python = ">= 3.15"
+name = "python-app-template"
+description = "Template for a Python application"
+authors = [{ name = "Brad Holland" }]
+version = "1"
+dependencies = [
+  "loguru>=0.8,<0.9",
+]
+
+[dependency-groups]
+dev = [
+  "ruff==0.17.6",
+  "ty==0.0.113",
+]
+test = [
+  "pytest>=9.0.1,<10",
+  "pytest-cov>=7.0.0,<8",
+  "pytest-mock>=3.14.0,<4",
+]
+
+# Treat this repo as an application, so uv installs dependencies without packaging it.
+[tool.uv]
+required-version = "==0.13.12"
+package = false
+environments = [
+  "sys_platform == 'darwin'",
+  "sys_platform == 'linux'",
+]
+
+[tool.pytest]
+pythonpath = ["./src"]
+testpaths = ["./tests"]
+addopts = [
+  "--cov=src",
+  "--cov-branch",
+  "--cov-fail-under=100",
+  "--capture=sys",
+  "--cov-report=xml:coverage.xml",
+  "--cov-report=html",
+  "--import-mode=importlib",
+]
+filterwarnings = [
+  "error",
+]

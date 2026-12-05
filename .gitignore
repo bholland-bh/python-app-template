@@ -1,0 +1,32 @@
+# Environments
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tests and coverage
+.coverage
+.coverage.*
+coverage.xml
+junit.xml
+htmlcov/
+.pytest_cache/
+
+# Tools
+.ruff_cache/
+.prek-home/
+.pre-commit-cache/
+.uv-cache/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
