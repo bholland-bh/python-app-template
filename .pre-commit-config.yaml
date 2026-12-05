@@ -8,7 +8,7 @@ repos:
     hooks:
       - id: mise-lock
         name: Update mise lockfile
-        entry: env MISE_SAFE=1 mise lock
+        entry: env MISE_SAFE=1 mise lock --platform linux-x64,linux-arm64,linux-x64-musl,linux-arm64-musl,macos-arm64,macos-x64,windows-x64
         language: system
         files: ^mise\.toml$
         pass_filenames: false

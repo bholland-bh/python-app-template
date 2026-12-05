@@ -17,6 +17,10 @@ prek = "0.5.9"
 [env]
 UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
 
+[tasks.lock]
+description = "Update mise.lock for all supported platforms"
+run = "mise lock --platform linux-x64,linux-arm64,linux-x64-musl,linux-arm64-musl,macos-arm64,macos-x64,windows-x64"
+
 [tasks.sync]
 description = "Install development and test dependencies"
 run = "uv sync --group dev --group test"
