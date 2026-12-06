@@ -23,15 +23,10 @@ jobs:
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
           version: 2026.11.16
-          install_args: python
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
-        with:
-          enable-cache: true
+          install_args: python uv
 
       - name: Install test dependencies
-        run: uv sync --locked --no-dev --group test
+        run: uv sync --locked --group test
 
       - name: Test with pytest
         run: uv run --no-sync pytest
@@ -46,21 +41,13 @@ jobs:
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
           version: 2026.11.16
-          install_args: python
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
-        with:
-          enable-cache: true
-
-      - name: Install Ruff
-        run: uv sync --locked --only-group dev
+          install_args: python ruff
 
       - name: Lint with Ruff
-        run: uv run --no-sync ruff check --output-format=github .
+        run: ruff check --output-format=github .
 
       - name: Ruff format check
-        run: uv run --no-sync ruff format --check .
+        run: ruff format --check .
 
   ty:
     runs-on: ubuntu-latest
@@ -72,18 +59,13 @@ jobs:
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
           version: 2026.11.16
-          install_args: python
-
-      - name: Set up uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
-        with:
-          enable-cache: true
+          install_args: python uv ty
 
       - name: Install type-check dependencies
-        run: uv sync --locked --group dev --group test
+        run: uv sync --locked --group test
 
       - name: Type check with ty
-        run: uv run --no-sync ty check --output-format=github .
+        run: ty check --output-format=github .
 
   audit:
     runs-on: ubuntu-latest
@@ -92,8 +74,10 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e  # v10.4.1
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
+        with:
+          version: 2026.11.16
+          install_args: python uv
 
       - name: Audit dependencies with uv
         run: uv audit --frozen --preview-features audit-command

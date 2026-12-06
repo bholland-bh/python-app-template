@@ -4,6 +4,7 @@ Guidance on how to navigate and modify this codebase.
 
 ## Code Change Requirements
 
+- Run tools through mise (`mise run <task>` or `mise exec -- <command>`).
 - Use the uv CLI for all dependency and project changes. Do not edit `uv.lock` directly.
 - Whenever code is changed:
   - ensure all prek checks pass or are skipped (`prek`)
@@ -14,24 +15,15 @@ Guidance on how to navigate and modify this codebase.
 
 ## Version pins
 
+Tool versions live in `mise.toml` and `mise.lock`. Change a version in `mise.toml`, then run `mise run lock`. Use mise for every tool. Do not install tools another way.
+
 If the uv version changes, change it in all of these files:
 
 - `Dockerfile`
 - `pyproject.toml`
 - `mise.toml`
-- `.pre-commit-config.yaml`
 
-If the ruff version changes, change it in all of these files:
-
-- `pyproject.toml`
-- `mise.toml`
-- `.pre-commit-config.yaml`
-
-If the ty version changes, change it in all of these files:
-
-- `pyproject.toml`
-- `mise.toml`
-- `.pre-commit-config.yaml`
+If the mise version changes, change `min_version` in `mise.toml` and `version` in the `mise-action` steps of the workflows.
 
 ## Project Structure
 
@@ -39,7 +31,7 @@ If the ty version changes, change it in all of these files:
 - **tests/** - Unit tests (pytest). Test modules are named after the src module they test, with a `test_` prefix.
 - **pyproject.toml** - Project, dependency and tool configuration
 - **mise.toml** - Tool versions and tasks
-- **.pre-commit-config.yaml** - Linters and checks run by prek
+- **.pre-commit-config.yaml** - Linters and checks run by prek, each through `mise exec`
 
 ## Code Style
 

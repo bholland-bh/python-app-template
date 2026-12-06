@@ -21,7 +21,6 @@ htmlcov/
 # Tools
 .ruff_cache/
 .prek-home/
-.pre-commit-cache/
 .uv-cache/
 
 # Editors and OS

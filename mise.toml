@@ -21,9 +21,21 @@ UV_PYTHON = { value = "{{ tools.python.path }}", tools = true }
 description = "Update mise.lock for all supported platforms"
 run = "mise lock --platform linux-x64,linux-arm64,linux-x64-musl,linux-arm64-musl,macos-arm64,macos-x64,windows-x64"
 
+[tasks.app]
+description = "Run the app"
+run = "uv run python src/main.py"
+
+[tasks.lint]
+description = "Lint and check formatting with ruff"
+run = ["ruff check .", "ruff format --check ."]
+
+[tasks.typecheck]
+description = "Type check with ty"
+run = "ty check"
+
 [tasks.sync]
 description = "Install development and test dependencies"
-run = "uv sync --group dev --group test"
+run = "uv sync --group test"
 
 [tasks.check]
 description = "Run all repository checks"

@@ -6,8 +6,8 @@ Template for a Python application, based on [renamarr](https://github.com/hollan
 - [Ruff](https://docs.astral.sh/ruff/) for linting and formatting
 - [ty](https://docs.astral.sh/ty/) for type checking
 - [pytest](https://pytest.org/) with 100% line and branch coverage enforced
-- [mise](https://mise.jdx.dev/) for tool versions
-- [prek](https://github.com/j178/prek) (or [pre-commit](https://pre-commit.com/)) for checks on commit
+- [mise](https://mise.jdx.dev/) for every tool version (Python, uv, ruff, ty, prek, hadolint, actionlint) and task, locally and in CI
+- [prek](https://github.com/j178/prek) for checks on commit
 - A multi-stage `Dockerfile` that runs as a non-root user
 - GitHub Actions for tests, lint, type checks, dependency audit and repository checks
 - [Renovate](https://docs.renovatebot.com/) for dependency updates
@@ -29,12 +29,14 @@ prek install
 
 ## Common tasks
 
-| Task               | Command                     |
-| ------------------ | --------------------------- |
-| Run the app        | `uv run python src/main.py` |
-| Run tests          | `mise run test`             |
-| Run all checks     | `mise run check`            |
-| Audit dependencies | `mise run audit`            |
-| Build the image    | `mise run docker-build`     |
+| Task               | Command                 |
+| ------------------ | ----------------------- |
+| Run the app        | `mise run app`          |
+| Run tests          | `mise run test`         |
+| Lint               | `mise run lint`         |
+| Type check         | `mise run typecheck`    |
+| Run all checks     | `mise run check`        |
+| Audit dependencies | `mise run audit`        |
+| Build the image    | `mise run docker-build` |
 
 Use `uv add` and `uv remove` to change dependencies. Do not edit `uv.lock` by hand.
