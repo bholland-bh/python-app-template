@@ -3,10 +3,10 @@
 Template for a Python application, based on [renamarr](https://github.com/hollanbm/renamarr).
 
 - [uv](https://docs.astral.sh/uv/) for dependencies and the virtual environment
-- [Ruff](https://docs.astral.sh/ruff/) for linting and formatting
-- [ty](https://docs.astral.sh/ty/) for type checking
+- [Ruff](https://docs.astral.sh/ruff/) for linting and formatting, installed from `pyproject.toml`
+- [ty](https://docs.astral.sh/ty/) for type checking, installed from `pyproject.toml`
 - [pytest](https://pytest.org/) with 100% line and branch coverage enforced
-- [mise](https://mise.jdx.dev/) for every tool version (Python, uv, ruff, ty, prek, hadolint, actionlint) and task, locally and in CI
+- [mise](https://mise.jdx.dev/) for every tool version (Python, uv, prek, hadolint, actionlint) and task, locally and in CI
 - [prek](https://github.com/j178/prek) for checks on commit
 - A multi-stage `Dockerfile` that runs as a non-root user
 - GitHub Actions for tests, lint, type checks, dependency audit and repository checks

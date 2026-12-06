@@ -15,19 +15,19 @@ repos:
         pass_filenames: false
       - id: ruff-check
         name: ruff check
-        entry: mise exec -- ruff check --fix
+        entry: mise exec -- uv run --frozen --group dev ruff check --fix
         language: system
         types:
           - python
       - id: ruff-format
         name: ruff format
-        entry: mise exec -- ruff format
+        entry: mise exec -- uv run --frozen --group dev ruff format
         language: system
         types:
           - python
       - id: ty
         name: ty
-        entry: mise exec -- ty check
+        entry: mise exec -- uv run --frozen --group dev --group test ty check
         language: system
         types:
           - python

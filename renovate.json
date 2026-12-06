@@ -13,6 +13,10 @@
       "minimumGroupSize": 2
     },
     {
+      "matchPackageNames": ["ruff"],
+      "groupName": "ruff"
+    },
+    {
       "matchPackageNames": ["jdx/mise"],
       "groupName": "mise",
       "minimumGroupSize": 2

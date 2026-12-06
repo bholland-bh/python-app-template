@@ -59,13 +59,13 @@ jobs:
       - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92  # v5.5.0
         with:
           version: 2026.11.16
-          install_args: python uv ty
+          install_args: python uv
 
       - name: Install type-check dependencies
-        run: uv sync --locked --group test
+        run: uv sync --locked --group dev --group test
 
       - name: Type check with ty
-        run: ty check --output-format=github .
+        run: uv run --no-sync ty check --output-format=github .
 
   audit:
     runs-on: ubuntu-latest

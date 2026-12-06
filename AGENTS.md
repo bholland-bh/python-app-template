@@ -15,13 +15,15 @@ Guidance on how to navigate and modify this codebase.
 
 ## Version pins
 
-Tool versions live in `mise.toml` and `mise.lock`. Change a version in `mise.toml`, then run `mise run lock`. Use mise for every tool. Do not install tools another way.
+Tool versions live in `mise.toml` and `mise.lock`. Change a version in `mise.toml`, then run `mise run lock`. Use mise for every tool except ruff and ty, which are dev dependencies in `pyproject.toml` and run with `uv run`.
 
 If the uv version changes, change it in all of these files:
 
 - `Dockerfile`
 - `pyproject.toml`
 - `mise.toml`
+
+Change the ruff and ty versions in the `dev` group in `pyproject.toml` with `uv add --group dev`, never in `mise.toml`.
 
 If the mise version changes, change `min_version` in `mise.toml` and `version` in the `mise-action` steps of the workflows.
 
